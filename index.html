@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Data Periodik - SMPN 4 Monano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --success: #34a853;
+            --danger: #ea4335;
+            --text-main: #202124;
+            --text-light: #5f6368;
+            --bg-body: #f1f3f4;
+            --border-color: #dadce0;
+        }
+
+        /* Bingkai Halaman Utama */
+        html {
+            background-color: var(--bg-body);
+            padding: 15px; /* Jarak bingkai dari tepi layar */
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: white; 
+            color: var(--text-main);
+            margin: 0; 
+            padding: 0;
+            line-height: 1.6;
+            border: 8px double var(--primary); /* Desain Bingkai Elegan */
+            border-radius: 15px;
+            min-height: calc(100vh - 30px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: white; padding: 30px 20px; text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 { margin: 0; font-size: 26px; color: var(--primary); font-weight: 800; letter-spacing: -0.5px; }
+        .header p { margin: 8px 0 0; color: var(--text-light); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .content-container { flex: 1; }
+
+        .main-wrapper { 
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 25px; 
+            max-width: 1100px; margin: 30px auto; padding: 0 20px;
+        }
+
+        .card { 
+            background: white; padding: 25px; border-radius: 12px; 
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); height: fit-content;
+        }
+
+        h2 { 
+            font-size: 16px; margin-top: 0; margin-bottom: 20px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            color: var(--text-main); border-bottom: 2px solid #f1f3f4; padding-bottom: 10px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 8px; color: var(--text-main); }
+        
+        input, select { 
+            width: 100%; padding: 12px; border: 1px solid var(--border-color); 
+            border-radius: 8px; font-size: 15px; box-sizing: border-box;
+        }
+        
+        input:focus, select:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(26,115,232,0.1); }
+        
+        .radio-card { padding: 15px; background: #f8f9fa; border-radius: 8px; border: 1px solid #eee; }
+        .hidden { display: none; }
+        
+        button { 
+            width: 100%; padding: 15px; background: var(--primary); color: white; 
+            border: none; border-radius: 8px; cursor: pointer; font-weight: 700; 
+            font-size: 16px; margin-top: 10px; transition: 0.3s;
+        }
+        button:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        button:active { transform: translateY(0); }
+        button:disabled { background: #bdc1c6; cursor: not-allowed; }
+
+        .list-box { max-height: 300px; overflow-y: auto; border: 1px solid #f1f3f4; border-radius: 8px; }
+
+        .siswa-row { 
+            display: flex; align-items: center; padding: 10px 15px; 
+            border-bottom: 1px solid #f1f3f4; font-size: 13px;
+        }
+        
+        .indicator { width: 8px; height: 8px; border-radius: 50%; margin-right: 12px; }
+        .bg-success { background-color: var(--success); }
+        .bg-danger { background-color: var(--danger); }
+        
+        .badge-count { font-size: 11px; background: #e8f0fe; color: var(--primary); padding: 2px 10px; border-radius: 12px; }
+
+        /* Footer Copyright */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            background: #fafafa;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+        .footer b { color: var(--text-main); }
+
+        @media (max-width: 850px) {
+            .main-wrapper { grid-template-columns: 1fr; margin: 15px auto; }
+            html { padding: 5px; }
+            body { border-width: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="content-container">
+    <div class="header">
+        <h1>SMPN 4 MONANO</h1>
+        <p>Sistem Pendataan Periodik Siswa Semester Genap 2025-2026</p>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="card">
+            <h2>Formulir Data Siswa</h2>
+            <form id="periodicForm">
+                <div class="form-group">
+                    <label>Nama Siswa *</label>
+                    <select id="siswa" name="nis" required>
+                        <option value="">-- Pilih Nama Anda --</option>
+                        <option value="566">ABD. ALIF TOLU</option>
+                        <option value="542">Abdul malik Dukalang</option>
+                        <option value="569">Abdul Rafik Agel</option>
+                        <option value="591">Adindawati A. Hajamati</option>
+                        <option value="508">AFDILA NUNA</option>
+                        <option value="544">ALFAJRI ABUSINA</option>
+                        <option value="511">Almulia Ramadani</option>
+                        <option value="545">ALVIANSYAH AHMAD UGE</option>
+                        <option value="590">Alwin Nusi</option>
+                        <option value="512">Ana Mahful</option>
+                        <option value="513">Anatasya S. Saini</option>
+                        <option value="546">ANAVINA RAMADHANI</option>
+                        <option value="570">Aprilia R. Lajiku</option>
+                        <option value="589">Aprilia Toonawu</option>
+                        <option value="547">Aril Hursan</option>
+                        <option value="567">AYUDIA KADIR</option>
+                        <option value="571">Basrin Tahir Latif</option>
+                        <option value="572">DELVI A. ATIMA</option>
+                        <option value="514">Desri E. Atima</option>
+                        <option value="573">Dion Lolo</option>
+                        <option value="588">FADLIYANTO TOMAYAHU</option>
+                        <option value="548">FEBIOLA H. DUYO</option>
+                        <option value="574">Febriyani A. Nusi</option>
+                        <option value="549">Fira Siska Tohiya</option>
+                        <option value="550">FIRAWATY B. ASAMA</option>
+                        <option value="575">Fitri Suna</option>
+                        <option value="515">Flora Sagita Suna</option>
+                        <option value="552">Ilyas Igirisa</option>
+                        <option value="576">Indriyani Abdullah</option>
+                        <option value="577">Isra Hilala</option>
+                        <option value="517">JELYTA PUTRI IN. TOMAYAHU</option>
+                        <option value="578">Jhanet Jelitha Makawimbang</option>
+                        <option value="519">JULIA PAKAYA</option>
+                        <option value="586">JUWITA FRANSISCA HUSAIN</option>
+                        <option value="520">Khumairah Rahman</option>
+                        <option value="521">Lina Mobilingo</option>
+                        <option value="522">Lisan Idrus</option>
+                        <option value="553">Mega Putri Pelealu</option>
+                        <option value="554">MOH. SAS FEBRIAN ATIMA</option>
+                        <option value="579">Mohamad Fadli Umar</option>
+                        <option value="525">MOHAMAD HAIKAL IDRUS</option>
+                        <option value="526">MOHAMAD RAFI ADUKA</option>
+                        <option value="528">Natasya Matalauni</option>
+                        <option value="555">NIA SRI KARNIA ASAMA</option>
+                        <option value="557">NUR AIN PUTRI HARINDA</option>
+                        <option value="580">Nur Annisa Mointi</option>
+                        <option value="529">Nur Aulia Amora Yusuf</option>
+                        <option value="587">NUR AZIZHA OHIHIYA</option>
+                        <option value="581">Nur Salsa bila Putri D. Solang</option>
+                        <option value="582">Prasiska Wumu</option>
+                        <option value="530">Putra Ramadhan Kau</option>
+                        <option value="558">RAFAEL H. DATAU</option>
+                        <option value="532">RAHMAN SUPARDI</option>
+                        <option value="583">REZAL HILE</option>
+                        <option value="560">RIDWAN A. RAHMAN</option>
+                        <option value="561">RIFALDI M. DUNGGIO</option>
+                        <option value="562">RIRIN PALAPA</option>
+                        <option value="534">RISKIYANTO AHMAD</option>
+                        <option value="584">Sagita Putri Suleman</option>
+                        <option value="535">SALSA TOMAYAHU</option>
+                        <option value="563">SALWA IDRUS</option>
+                        <option value="536">SELSI PULUHULAWA</option>
+                        <option value="564">SILFA RAHIMA</option>
+                        <option value="537">SINTA RAHIMA</option>
+                        <option value="565">SUNANDIR TOBELO</option>
+                        <option value="568">SYAHMINA CANDRADINATA</option>
+                        <option value="538">TIYARA PAKAYA</option>
+                        <option value="585">Tri Sutrisno</option>
+                        <option value="539">YUYUN ABDULLAH</option>
+                        <option value="592">Muhaimin H. Taruwa</option>
+                    </select>
+                </div>
+
+                <div style="display:flex; gap:10px">
+                    <div class="form-group" style="flex:1"><label>Tinggi (cm)</label><input type="number" name="tinggi" required></div>
+                    <div class="form-group" style="flex:1"><label>Berat (kg)</label><input type="number" name="berat" required></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Jarak Rumah ke Sekolah *</label>
+                    <div class="radio-card">
+                        <label style="font-weight:400;"><input type="radio" name="jarak_opsi" value="< 1 km" onclick="toggleJ(false)" required> < 1 km</label>
+                        &nbsp;&nbsp;
+                        <label style="font-weight:400;"><input type="radio" name="jarak_opsi" value="> 1 km" onclick="toggleJ(true)"> > 1 km</label>
+                        <div id="box_km" class="hidden" style="margin-top:10px">
+                            <input type="number" id="detail_jarak" name="detail_jarak" step="0.1" placeholder="Sebutkan dalam km (Contoh: 1.5)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group"><label>Waktu Tempuh *</label><input type="text" name="waktu_tempuh" placeholder="Contoh: 15 Menit" required></div>
+                <div class="form-group"><label>Jumlah Saudara Kandung *</label><input type="number" name="saudara" required></div>
+                
+                <button type="submit" id="btnKirim">Simpan Data</button>
+            </form>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="card" style="width:100%;">
+                <h2>Sudah Mengisi <span id="countSudah" class="badge-count">0</span></h2>
+                <div id="listSudah" class="list-box"></div>
+            </div>
+            <div class="card" style="width:100%;">
+                <h2>Belum Mengisi <span id="countBelum" class="badge-count">0</span></h2>
+                <div id="listBelum" class="list-box"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    &copy; 2026 SMPN 4 Monano. All rights reserved.<br>
+    <b>Design & Source by Fadlianto Mento</b>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxUxYMQmID1sf2CeM7nanbTatIhpBI9E_rRCoZVe2m173ma9E9kl1u7m86aWeFT3YA-GQ/exec'; 
+    const form = document.getElementById('periodicForm');
+
+    function toggleJ(show) {
+        document.getElementById('box_km').classList.toggle('hidden', !show);
+        document.getElementById('detail_jarak').required = show;
+    }
+
+    function loadData() {
+        fetch(scriptURL)
+        .then(res => res.json())
+        .then(data => {
+            const listSudah = document.getElementById('listSudah');
+            const listBelum = document.getElementById('listBelum');
+            listSudah.innerHTML = ''; listBelum.innerHTML = '';
+
+            data.sudah.forEach(s => {
+                listSudah.innerHTML += `<div class="siswa-row"><span class="indicator bg-success"></span><span>${s.nama}</span></div>`;
+            });
+            data.belum.forEach(b => {
+                listBelum.innerHTML += `<div class="siswa-row"><span class="indicator bg-danger"></span><span>${b.nama}</span></div>`;
+            });
+
+            document.getElementById('countSudah').innerText = data.sudah.length;
+            document.getElementById('countBelum').innerText = data.belum.length;
+        });
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const nis = document.getElementById('siswa').value;
+        const nama = document.getElementById('siswa').options[document.getElementById('siswa').selectedIndex].text;
+        
+        if(localStorage.getItem('done_'+nis)) return alert('Anda sudah mengisi data!');
+
+        const btn = document.getElementById('btnKirim');
+        btn.disabled = true; btn.innerText = "Memproses...";
+
+        const fd = new FormData(form);
+        fd.append('nama_siswa', nama);
+
+        fetch(scriptURL, { method: 'POST', body: new URLSearchParams(fd) })
+        .then(res => res.text())
+        .then(res => {
+            if(res === "ALREADY_EXISTS") {
+                alert('Nama sudah ada di database!');
+            } else {
+                localStorage.setItem('done_'+nis, 'true');
+                alert('Berhasil disimpan!');
+                form.reset();
+                toggleJ(false);
+            }
+            btn.disabled = false; btn.innerText = "Simpan Data";
+            loadData();
+        })
+        .catch(() => {
+            alert('Kesalahan koneksi!');
+            btn.disabled = false; btn.innerText = "Simpan Data";
+        });
+    });
+
+    loadData();
+</script>
+</body>
+</html>
